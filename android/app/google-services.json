@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "431047559109",
+    "project_id": "quotesa-87caf",
+    "storage_bucket": "quotesa-87caf.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:431047559109:android:34f0490475ab65118aedac",
+        "android_client_info": {
+          "package_name": "com.example.quotesapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDyyJdwX0YilwLvEDy-gvDukNWQNypsqqw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

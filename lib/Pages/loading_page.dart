@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:quotesapp/Pages/home_page.dart';
+import 'package:quotesapp/Pages/main_selection_page.dart';
+import 'package:quotesapp/models/quote_model.dart';
+import 'package:quotesapp/Pages/signin_page.dart';
+import 'package:quotesapp/Pages/signup_page.dart';
+import 'package:quotesapp/services/auth_service.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -9,14 +14,18 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  //by using initState open homeScreen
+  @override
   void initState() {
     super.initState();
-    Future.delayed(Duration(seconds: 2), () {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (context) => HomePage()),
-      );
+    Future.delayed(const Duration(seconds: 3), () {
+      if (AuthService.isUserLoggedIn()) {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => MainSelectionPage()),
+        );
+      } else {
+        Navigator.pushReplacementNamed(context, '/signin');
+      }
     });
   }
 
@@ -37,13 +46,11 @@ class _SplashScreenState extends State<SplashScreen> {
             ),
             textAlign: TextAlign.start,
           ),
-
           Center(
             child: Stack(
               children: [
                 SizedBox(
                   height: 250,
-
                   width: double.infinity,
                   child: Center(
                     child: Padding(
@@ -77,6 +84,37 @@ class _SplashScreenState extends State<SplashScreen> {
                         ),
                       ),
                     ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 40),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 40.0),
+            child: Column(
+              children: [
+                ElevatedButton(
+                  onPressed: () {
+                    Navigator.pushReplacementNamed(context, '/signin');
+                  },
+                  child: const Text('Login'),
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: const Size(double.infinity, 50),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                ElevatedButton(
+                  onPressed: () {
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(builder: (context) => const SignupScreen()),
+                    );
+                  },
+                  child: const Text('Create Account'),
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: const Size(double.infinity, 50),
+                    backgroundColor: Colors.green,
                   ),
                 ),
               ],
