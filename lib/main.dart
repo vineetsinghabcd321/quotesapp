@@ -10,6 +10,7 @@ import 'package:quotesapp/pages/signin_page.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 import 'package:quotesapp/Pages/settings_page.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -48,4 +49,6 @@ class _QuotesAppState extends State<QuotesApp> {
     );
   }
 }
+
+// SplashScreen is provided by lib/Pages/loading_page.dart
 

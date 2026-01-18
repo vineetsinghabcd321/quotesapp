@@ -10,6 +10,6 @@ class QuotesPage extends StatefulWidget {
 class _QuotesPageState extends State<QuotesPage> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(appBar: AppBar(title: Text('Quotes App')));
+    return Scaffold(appBar: AppBar(automaticallyImplyLeading: false, title: Text('Quotes App')));
   }
 }

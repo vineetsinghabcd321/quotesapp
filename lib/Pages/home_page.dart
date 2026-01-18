@@ -27,6 +27,7 @@ class _HomePageState extends State<HomePage> {
         return Scaffold(
           backgroundColor: Colors.blueGrey,
           appBar: AppBar(
+            automaticallyImplyLeading: false,
             backgroundColor: const Color.fromARGB(17, 96, 120, 139),
             title: Center(
               child: Padding(
@@ -37,15 +38,7 @@ class _HomePageState extends State<HomePage> {
                 ),
               ),
             ),
-            leading: IconButton(
-              onPressed: () {
-                Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute(builder: (context) => SplashScreen()),
-                );
-              },
-              icon: Icon(Icons.arrow_back),
-            ),
+            // no back button
           ),
           body: loading
               ? const Center(child: CircularProgressIndicator())

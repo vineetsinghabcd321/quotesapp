@@ -10,6 +10,6 @@ class CategoriesPage extends StatefulWidget {
 class _CategoriesPageState extends State<CategoriesPage> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(appBar: AppBar(title: Text('CategoriesPage')));
+    return Scaffold(appBar: AppBar(automaticallyImplyLeading: false, title: Text('CategoriesPage')));
   }
 }

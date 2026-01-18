@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 class SettingsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         title: Text('Settings'),
       ),
       body: Padding(
@@ -53,8 +55,9 @@ class SettingsPage extends StatelessWidget {
             Spacer(),
             Center(
               child: ElevatedButton.icon(
-                onPressed: () {
-                  // Navigate to SignInPage on logout
+                onPressed: () async {
+                  // Sign out from Firebase and navigate to SignInPage
+                  await FirebaseAuth.instance.signOut();
                   Navigator.of(context).pushReplacementNamed('/signin');
                 },
                 icon: Icon(Icons.logout),

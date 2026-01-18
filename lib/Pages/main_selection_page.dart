@@ -25,6 +25,7 @@ class _MainSelectionPageState extends State<MainSelectionPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         title: const Text('Quotes App'),
         actions: [
           IconButton(
