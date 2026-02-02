@@ -48,4 +48,4 @@ Ensure you have Firebase configured for your project. Add your `google-services.
 ## Screenshots
 
 Add screenshots of the app here to showcase its UI and features.
-![alt text](<Screenshot (47).png>) ![alt text](<Screenshot (48).png>) ![alt text](<Screenshot (49).png>) ![alt text](<Screenshot (50).png>) ![alt text](<Screenshot (51).png>) 
+![alt text](<Screenshot (47).png>) ![alt text](<Screenshot (48).png>) ![alt text](<Screenshot (49).png>) ![alt text](<Screenshot (50).png>) ![alt text](<Screenshot (51).png>) new
