@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:quotesapp/providers/favorite_provider.dart';
-import 'package:quotesapp/Pages/home_page.dart';
+import 'package:quotesapp/Pages/bottom_pages/home_page.dart';
 import 'package:quotesapp/Pages/loading_page.dart';
 import 'package:quotesapp/Pages/main_selection_page.dart';
 import 'package:quotesapp/models/quote_model.dart';
 import 'package:quotesapp/providers/quotes_provider.dart';
-import 'package:quotesapp/pages/signin_page.dart';
+import 'package:quotesapp/authentication/signin_page.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 import 'package:quotesapp/Pages/settings_page.dart';

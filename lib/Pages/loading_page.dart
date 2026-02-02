@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:quotesapp/Pages/home_page.dart';
+import 'package:quotesapp/Pages/bottom_pages/home_page.dart';
 import 'package:quotesapp/Pages/main_selection_page.dart';
 import 'package:quotesapp/models/quote_model.dart';
-import 'package:quotesapp/Pages/signin_page.dart';
-import 'package:quotesapp/Pages/signup_page.dart';
+import 'package:quotesapp/authentication/signin_page.dart';
+import 'package:quotesapp/authentication/signup_page.dart';
 import 'package:quotesapp/services/auth_service.dart';
 
 class SplashScreen extends StatefulWidget {

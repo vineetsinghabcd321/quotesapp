@@ -1,18 +1,30 @@
 import 'package:flutter/material.dart';
 
 class FavoriteProvider extends ChangeNotifier {
-  final Set<String> _favoriteQuotes = {};
+  final Map<String, Map<String, String>> _favoriteQuotes = {};
 
-  Set<String> get favoriteQuotes => _favoriteQuotes;
+  Map<String, Map<String, String>> get favoriteQuotes => _favoriteQuotes;
 
-  bool isFavorite(String quoteText) => _favoriteQuotes.contains(quoteText);
+  bool isFavorite(String quoteText) => _favoriteQuotes.containsKey(quoteText);
 
-  void toggleFavorite(String quoteText) {
-    if (_favoriteQuotes.contains(quoteText)) {
+  void toggleFavorite(
+    String quoteText, {
+    String? author,
+    String? category,
+  }) {
+    if (_favoriteQuotes.containsKey(quoteText)) {
       _favoriteQuotes.remove(quoteText);
     } else {
-      _favoriteQuotes.add(quoteText);
+      _favoriteQuotes[quoteText] = {
+        'quote': quoteText,
+        'author': author ?? 'Unknown',
+        'category': category ?? 'Unknown',
+      };
     }
     notifyListeners();
+  }
+
+  List<Map<String, String>> getFavoriteList() {
+    return _favoriteQuotes.values.toList();
   }
 }
