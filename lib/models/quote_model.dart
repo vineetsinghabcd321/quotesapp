@@ -1,5 +1,3 @@
-import 'package:flutter/foundation.dart';
-
 class Quote {
   final String quote;
   final String? author;

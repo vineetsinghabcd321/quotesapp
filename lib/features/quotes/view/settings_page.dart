@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:quotesapp/routes/app_routes.dart';
 
 class SettingsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        title: Text('Settings'),
-      ),
+      appBar: AppBar(automaticallyImplyLeading: false, title: Text('Settings')),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
@@ -17,7 +16,9 @@ class SettingsPage extends StatelessWidget {
             Center(
               child: CircleAvatar(
                 radius: 50,
-                backgroundImage: AssetImage('images/boy.png'), // Updated to use boy.png
+                backgroundImage: AssetImage(
+                  'images/boy.png',
+                ), // Updated to use boy.png
               ),
             ),
             SizedBox(height: 20),
@@ -50,6 +51,7 @@ class SettingsPage extends StatelessWidget {
               title: Text('Privacy'),
               onTap: () {
                 // Navigate to privacy settings
+                Get.toNamed(AppRoutes.selection);
               },
             ),
             Spacer(),
@@ -58,7 +60,7 @@ class SettingsPage extends StatelessWidget {
                 onPressed: () async {
                   // Sign out from Firebase and navigate to SignInPage
                   await FirebaseAuth.instance.signOut();
-                  Navigator.of(context).pushReplacementNamed('/signin');
+                  Get.offAllNamed(AppRoutes.signin);
                 },
                 icon: Icon(Icons.logout),
                 label: Text('Logout'),

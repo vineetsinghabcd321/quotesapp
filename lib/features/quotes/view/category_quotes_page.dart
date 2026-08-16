@@ -6,10 +6,7 @@ import 'package:provider/provider.dart';
 class CategoryQuotesPage extends StatefulWidget {
   final String categoryName;
 
-  const CategoryQuotesPage({
-    super.key,
-    required this.categoryName,
-  });
+  const CategoryQuotesPage({super.key, required this.categoryName});
 
   @override
   State<CategoryQuotesPage> createState() => _CategoryQuotesPageState();
@@ -22,7 +19,7 @@ class _CategoryQuotesPageState extends State<CategoryQuotesPage> {
   @override
   void initState() {
     super.initState();
-    categoryQuotes = QuotesData.quotes
+    categoryQuotes = quotesData
         .where((quote) => quote['category'] == widget.categoryName)
         .toList();
   }
@@ -37,12 +34,13 @@ class _CategoryQuotesPageState extends State<CategoryQuotesPage> {
   Widget build(BuildContext context) {
     if (categoryQuotes.isEmpty) {
       return Scaffold(
+        backgroundColor: Colors.transparent,
         appBar: AppBar(
           title: Text(
             '${widget.categoryName} Quotes',
             style: const TextStyle(fontFamily: 'Pacifico', fontSize: 24),
           ),
-          backgroundColor: const Color(0xFF4A90E2),
+          backgroundColor: Colors.transparent,
           elevation: 0,
           centerTitle: true,
         ),
@@ -58,12 +56,13 @@ class _CategoryQuotesPageState extends State<CategoryQuotesPage> {
     final quote = categoryQuotes[currentIndex];
 
     return Scaffold(
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
         title: Text(
           '${widget.categoryName} Quotes',
           style: const TextStyle(fontFamily: 'Pacifico', fontSize: 24),
         ),
-        backgroundColor: const Color(0xFF4A90E2),
+        backgroundColor: Colors.transparent,
         elevation: 0,
         centerTitle: true,
       ),
@@ -99,10 +98,7 @@ class _CategoryQuotesPageState extends State<CategoryQuotesPage> {
                           gradient: LinearGradient(
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
-                            colors: [
-                              Colors.white,
-                              Colors.grey[50]!,
-                            ],
+                            colors: [Colors.white, Colors.grey[50]!],
                           ),
                         ),
                         child: Padding(
@@ -115,8 +111,9 @@ class _CategoryQuotesPageState extends State<CategoryQuotesPage> {
                                 child: Consumer<FavoriteProvider>(
                                   builder: (context, favoriteProvider, _) {
                                     final quoteText = quote['quote']!;
-                                    final isFav =
-                                        favoriteProvider.isFavorite(quoteText);
+                                    final isFav = favoriteProvider.isFavorite(
+                                      quoteText,
+                                    );
                                     return IconButton(
                                       icon: Icon(
                                         isFav
@@ -126,7 +123,9 @@ class _CategoryQuotesPageState extends State<CategoryQuotesPage> {
                                         size: 28,
                                       ),
                                       onPressed: () {
-                                        favoriteProvider.toggleFavorite(quoteText);
+                                        favoriteProvider.toggleFavorite(
+                                          quoteText,
+                                        );
                                       },
                                     );
                                   },
@@ -139,7 +138,7 @@ class _CategoryQuotesPageState extends State<CategoryQuotesPage> {
                                     constraints: BoxConstraints(
                                       maxHeight:
                                           MediaQuery.of(context).size.height *
-                                              0.4,
+                                          0.4,
                                     ),
                                     child: SingleChildScrollView(
                                       child: Text(
@@ -159,10 +158,7 @@ class _CategoryQuotesPageState extends State<CategoryQuotesPage> {
                                 },
                               ),
                               const SizedBox(height: 20),
-                              Container(
-                                height: 1,
-                                color: Colors.grey[300],
-                              ),
+                              Container(height: 1, color: Colors.grey[300]),
                               const SizedBox(height: 15),
                               Row(
                                 mainAxisAlignment:
@@ -185,8 +181,7 @@ class _CategoryQuotesPageState extends State<CategoryQuotesPage> {
                                       ),
                                       decoration: BoxDecoration(
                                         color: const Color(0xFF4A90E2),
-                                        borderRadius:
-                                            BorderRadius.circular(20),
+                                        borderRadius: BorderRadius.circular(20),
                                       ),
                                       child: Text(
                                         quote['category']!,
@@ -210,8 +205,10 @@ class _CategoryQuotesPageState extends State<CategoryQuotesPage> {
                   ElevatedButton.icon(
                     onPressed: _showNextQuote,
                     icon: const Icon(Icons.refresh, size: 26),
-                    label: const Text("Next Quote",
-                        style: TextStyle(fontSize: 20)),
+                    label: const Text(
+                      "Next Quote",
+                      style: TextStyle(fontSize: 20),
+                    ),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.brown,
                       foregroundColor: Colors.white,
@@ -221,7 +218,6 @@ class _CategoryQuotesPageState extends State<CategoryQuotesPage> {
                       ),
                     ),
                   ),
-                
                 ],
               ),
             ),

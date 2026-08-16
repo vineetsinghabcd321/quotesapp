@@ -6,7 +6,7 @@ import 'dart:math';
 class QuoteService {
   List<Quote> quotes = [];
   Future<Quote> getQuotes({String category = "love"}) async {
-    final String url = "https://api.api-ninjas.com/v1/quotes";
+    final String url = "https://api.api-ninjas.com/v1/quotes?category=$category";
     final response = await http.get(
       Uri.parse(url),
       headers: {"X-Api-Key": "2KOy79BemUfeOSWTvqkc1g==KVVMwxD5ROlKlkVC"},
